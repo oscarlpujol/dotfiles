@@ -1,0 +1,12 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+{{- if and (eq .chezmoi.osRelease.id "fedora") (eq .chezmoi.hostname "librecoop") }}
+{{ range .packages -}}
+if ! command -v {{ . }} &> /dev/null; then
+    sudo dnf install -y {{ . }}
+fi
+{{ end -}}
+{{- else }}
+echo "Todos los paquetes actualizados"
+{{- end }}
+{{ end -}}
